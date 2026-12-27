@@ -1,0 +1,27 @@
+# Terraform working directories and state (state holds sensitive identity
+# metadata; it belongs in the remote backend, never in git)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local variable files may contain tenant-specific values; only the
+# .example files are committed
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+backend.hcl
+!backend.hcl.example
+
+# Plan files can contain sensitive values
+*.tfplan
+tfplan
+
+# Secrets and key material must never be committed
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*

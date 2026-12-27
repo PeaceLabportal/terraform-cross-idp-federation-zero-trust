@@ -1,0 +1,38 @@
+name: terraform-validate
+
+# Pull-request validation only: formatting and schema validation.
+# No cloud credentials are used (or needed) here; init runs with
+# -backend=false so no state is read and nothing can be applied.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive -diff
+
+      - name: Initialise (no backend, no credentials)
+        run: terraform init -backend=false -input=false
+
+      - name: Validate configuration
+        run: terraform validate

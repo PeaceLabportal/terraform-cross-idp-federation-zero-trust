@@ -1,0 +1,40 @@
+# Copy to terraform.tfvars and replace every placeholder with your dev-tenant
+# values. NON-SECRET values only: never put client secrets, API tokens,
+# private keys, or certificates in this file. Provider credentials come from
+# the environment / workload identity (see providers.tf and README).
+
+name_prefix = "iam-portfolio"
+
+# Sample workforce portal (registered in both IdPs)
+portal_display_name              = "Workforce Portal (sample)"
+portal_redirect_uris             = ["https://portal.example.com/auth/callback"]
+portal_post_logout_redirect_uris = ["https://portal.example.com/"]
+portal_groups_claim_filter       = "portal-"
+
+# Entra ID Conditional Access: keep report-only until the README rollout
+# steps are complete, then flip to "enabled" in a reviewed pull request.
+conditional_access_state = "enabledForReportingButNotEnforced"
+
+# REPLACE with real office egress CIDRs. 203.0.113.0/24 is the RFC 5737
+# documentation range (TEST-NET-3) and routes nowhere.
+trusted_office_ip_ranges        = ["203.0.113.0/24"]
+enable_device_compliance_policy = true
+break_glass_group_display_name  = "CA-BreakGlass-Exclusion"
+
+# Okta org (credentials via OKTA_API_* environment variables, see README)
+okta_org_name                    = "example-dev"
+okta_base_url                    = "oktapreview.com"
+okta_re_authentication_frequency = "PT12H"
+
+# Okta SAML app -> Entra ID SP. Replace the tenant GUID placeholder.
+entra_saml_sso_url  = "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/saml2"
+entra_saml_audience = "urn:federation:MicrosoftOnline"
+
+# Optional inbound federation (Entra ID -> Okta). Leave disabled until the
+# JIT/account-linking review in the README is done. The signing certificate
+# is uploaded to Okta out of band; only its kid is referenced here.
+enable_entra_inbound_federation = false
+# entra_idp_issuer           = "https://sts.windows.net/00000000-0000-0000-0000-000000000000/"
+# entra_idp_sso_url          = "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/saml2"
+# entra_idp_signing_cert_kid = "replace-with-kid-from-okta"
+entra_idp_status = "INACTIVE"

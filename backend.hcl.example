@@ -1,0 +1,10 @@
+# Partial azurerm backend configuration. Copy to backend.hcl (git-ignored),
+# replace the placeholders, then: terraform init -backend-config=backend.hcl
+# Authentication uses Microsoft Entra ID (no storage account keys): the
+# identity running Terraform needs "Storage Blob Data Contributor" on the
+# container, and ARM_SUBSCRIPTION_ID / ARM_TENANT_ID set in the environment.
+resource_group_name  = "rg-terraform-state-example"
+storage_account_name = "sttfstateexample"
+container_name       = "tfstate"
+key                  = "cross-idp-federation-zero-trust/terraform.tfstate"
+use_azuread_auth     = true
